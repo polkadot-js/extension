@@ -108,4 +108,11 @@ describe('Use Account Hierarchy', () => {
       [acc('c', undefined, 1), acc('b', undefined, 2), acc('a')]
     );
   });
+
+  it('sorts account with creation time 0 before positive creation times and missing creation times', () => {
+    testHierarchy(
+      [acc('missing'), acc('later', undefined, 1), acc('epoch', undefined, 0)],
+      [acc('epoch', undefined, 0), acc('later', undefined, 1), acc('missing')]
+    );
+  });
 });

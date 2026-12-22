@@ -8,7 +8,14 @@ import getNetworkMap from './getNetworkMap.js';
 type ChildFilter = (account: AccountJson) => AccountWithChildren;
 
 function compareByCreation (a: AccountJson, b: AccountJson): number {
-  return (a.whenCreated || Infinity) - (b.whenCreated || Infinity);
+  const aWhen = a.whenCreated ?? Infinity;
+  const bWhen = b.whenCreated ?? Infinity;
+
+  if (aWhen === bWhen) {
+    return 0;
+  }
+
+  return aWhen - bWhen;
 }
 
 function compareByName (a: AccountJson, b: AccountJson): number {
